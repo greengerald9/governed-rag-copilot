@@ -34,7 +34,7 @@ class LocalKeywordRetriever:
             if not overlap:
                 continue
             score = round(len(overlap) / len(q_tokens), 3)
-            excerpt = chunk.content[:220].replace("\n", " ").strip()
+            excerpt = chunk.content[:800].replace("\n", " ").strip()
             scored.append(
                 Citation(
                     chunk_id=chunk.chunk_id,
@@ -60,7 +60,10 @@ class AzureSearchRetriever:
         )
 
     def search(self, query: str, top_k: int = 3) -> list[Citation]:
-        results = self.client.search(search_text=query, top=top_k)
+        clean_terms = sorted(_tokenize(query))
+        if not clean_terms:
+            return []
+        results = self.client.search(search_text=" ".join(clean_terms), top=top_k)
         citations: list[Citation] = []
         for item in results:
             content = str(item.get("content", ""))
@@ -70,7 +73,7 @@ class AzureSearchRetriever:
                     source_file=str(item["source_file"]),
                     section=str(item["section"]),
                     score=round(float(item.get("@search.score", 0.0)), 3),
-                    excerpt=content[:220].replace("\n", " ").strip(),
+                    excerpt=content[:800].replace("\n", " ").strip(),
                 )
             )
         return citations
