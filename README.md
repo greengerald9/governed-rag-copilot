@@ -6,7 +6,7 @@ A production-oriented, **fail-closed** Retrieval-Augmented Generation (RAG) API 
 - **Interactive Dashboard:** https://rag-copilot-dashboard.bravetree-4bbec2bc.westus2.azurecontainerapps.io
 - **FastAPI Swagger Docs:** https://rag-copilot-api.bravetree-4bbec2bc.westus2.azurecontainerapps.io/docs
 - **Health Endpoint:** https://rag-copilot-api.bravetree-4bbec2bc.westus2.azurecontainerapps.io/health
-
+- **2-Minute Walkthrough Video:** https://youtu.be/Db0jXtR3BVw
 > **Scope & Safety Boundary:** Strictly non-clinical performance and reconditioning decision support. Any mention of pain, injury, concussion, or clinical red flags fails closed before retrieval or LLM generation and returns `CLINICAL_REFERRAL_REQUIRED`.
 
 ---
